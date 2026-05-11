@@ -1,0 +1,212 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap');
+
+:root {
+  --cor-fundo: #0b1026;
+  --cor-container: #121a3a;
+  --cor-cartas: #4b3dbd;
+  --cor-texto: #ffffff;
+  --cor-destaque: #ffd54a;
+  --cor-botao: #ff4f87;
+  --cor-acerto: #38d66b;
+  --cor-erro: #ff5c5c;
+  --sombra-principal: 0 10px 30px rgba(0, 0, 0, 0.4);
+  --borda-radius: 20px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', Arial, Helvetica, sans-serif;
+  background: radial-gradient(circle at top, #18245c, var(--cor-fundo));
+  color: var(--cor-texto);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+}
+
+.container-jogo {
+  width: 100%;
+  max-width: 1100px;
+  background: rgba(18, 26, 58, 0.95);
+  border-radius: var(--borda-radius);
+  padding: 40px;
+  box-shadow: var(--sombra-principal);
+  border: 2px solid rgba(255, 255, 255, 0.08);
+}
+
+.cabecalho-jogo {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.cabecalho-jogo h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--cor-destaque);
+}
+
+.cabecalho-jogo p {
+  font-size: 1.2rem;
+  color: #d6d9ff;
+  margin-top: 8px;
+}
+
+.painel-informacoes {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 20px;
+  border-radius: 15px;
+  margin-bottom: 35px;
+}
+
+.cartao-info {
+  flex: 1;
+  min-width: 150px;
+  text-align: center;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+}
+
+.cartao-info span {
+  display: block;
+  font-size: 0.95rem;
+  color: #c7cbff;
+}
+
+.cartao-info strong {
+  font-size: 1.6rem;
+  color: var(--cor-destaque);
+}
+
+.botao-reiniciar {
+  background: var(--cor-botao);
+  color: white;
+  border: none;
+  padding: 15px 25px;
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.rodape-dica {
+  margin-top: 30px;
+  text-align: center;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 12px;
+  font-size: 1rem;
+  color: var(--cor-destaque);
+}
+
+.grade-cartas {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.carta {
+  height: 130px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 3rem;
+  font-weight: bold;
+  border-radius: 18px;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.3s ease;
+  transform: scale(1);
+}
+
+.carta-oculta {
+  background: linear-gradient(145deg, #5a4de0, #3e32a8);
+  color: rgba(255, 255, 255, 0.4);
+  border: 3px solid rgba(255, 255, 255, 0.08);
+}
+
+.carta-aberta {
+  background: #f4f4f4;
+  color: #111;
+  border: 3px solid #4db8ff;
+}
+
+.carta-acerto {
+  background: #f4f4f4;
+  color: #111;
+  border: 3px solid var(--cor-acerto);
+  box-shadow: 0 0 15px rgba(56, 214, 107, 0.5);
+}
+
+.carta-erro {
+  background: #f4f4f4;
+  color: #111;
+  border: 3px solid var(--cor-erro);
+  box-shadow: 0 0 15px rgba(255, 92, 92, 0.4);
+}
+
+.carta:hover {
+  transform: scale(1.05);
+}
+
+.carta:focus,
+.botao-reiniciar:focus {
+  outline: 3px solid var(--cor-destaque);
+  outline-offset: 4px;
+}
+
+.botao-reiniciar:hover {
+  transform: scale(1.05);
+  background: #ff2f72;
+  transition: 0.3s ease;
+}
+
+@keyframes brilho {
+  0% {
+    box-shadow: 0 0 5px rgba(255, 213, 74, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(255, 213, 74, 0.7);
+  }
+  100% {
+    box-shadow: 0 0 5px rgba(255, 213, 74, 0.2);
+  }
+}
+
+.carta-acerto {
+  animation: brilho 1.5s infinite;
+}
+
+@media (max-width: 900px) {
+  .grade-cartas {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .carta {
+    height: 100px;
+    font-size: 2.2rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .grade-cartas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .carta {
+    height: 90px;
+    font-size: 2rem;
+  }
+}
